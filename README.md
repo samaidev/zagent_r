@@ -48,16 +48,18 @@ zagent          # 默认 Web UI :8181，浏览器打开 http://localhost:8181
 
 ### 方式三：单文件一行命令（macOS / Linux 直装）
 
-**macOS** — 安装到 `/Applications/zagent`（自动识别 Intel / Apple Silicon）：
+**macOS（App 版，推荐）** — 安装到 `/Applications/ZAgent.app`（自动识别 Intel / Apple Silicon）。双击启动，**不会弹出终端窗口**，Web 服务器就绪后自动打开浏览器：
 
 ```bash
-sudo curl -fL "https://zagent.samai.cc/downloads/zagent-darwin-$(uname -m | sed 's/x86_64/amd64/')" -o /Applications/zagent && sudo chmod +x /Applications/zagent && /Applications/zagent
+curl -fL "https://zagent.samai.cc/downloads/zagent-darwin-$(uname -m | sed 's/x86_64/amd64/').app.zip" -o /tmp/ZAgent.app.zip && sudo ditto -xk /tmp/ZAgent.app.zip /Applications/ && rm -f /tmp/ZAgent.app.zip && open -a ZAgent
 ```
 
-如被 Gatekeeper 拦截，先清隔离标记再运行：
+停止：终端执行 `pkill ZAgent`（或在「活动监视器」中结束 ZAgent）。升级重复执行同一命令即可。若从 Releases 页面用浏览器下载 `.app.zip` 后首次打开被 Gatekeeper 拦截，先执行：`sudo xattr -cr /Applications/ZAgent.app`。若之前按旧说明装过裸二进制 `/Applications/zagent`，建议 `sudo rm /Applications/zagent` 后改用 App 版。
+
+**macOS（CLI 版）** — 安装到 `/usr/local/bin/zagent`，在终端运行（日志直接输出，Ctrl+C 停止）：
 
 ```bash
-sudo xattr -d com.apple.quarantine /Applications/zagent
+sudo curl -fL "https://zagent.samai.cc/downloads/zagent-darwin-$(uname -m | sed 's/x86_64/amd64/')" -o /usr/local/bin/zagent && sudo chmod +x /usr/local/bin/zagent && zagent
 ```
 
 **Linux** — 安装到 `/usr/local/bin/zagent`（自动识别 x86_64 / ARM64）：
@@ -86,13 +88,15 @@ sudo curl -fL "https://zagent.samai.cc/downloads/zagent-linux-$(uname -m | sed '
 |------|------|
 | Linux x86_64 | `zagent-linux-amd64` |
 | Linux ARM64 | `zagent-linux-arm64` |
-| macOS Intel | `zagent-darwin-amd64` |
-| macOS Apple Silicon | `zagent-darwin-arm64` |
+| macOS Intel（CLI） | `zagent-darwin-amd64` |
+| macOS Intel（App 版） | `zagent-darwin-amd64.app.zip` |
+| macOS Apple Silicon（CLI） | `zagent-darwin-arm64` |
+| macOS Apple Silicon（App 版） | `zagent-darwin-arm64.app.zip` |
 | Windows x86_64 | `zagent-windows-amd64.exe` |
 | Windows ARM64 | `zagent-windows-arm64.exe` |
 | Android ARM64 | `zagent-android-arm64-*.apk` |
 
-> 桌面版（Linux / macOS / Windows）为**单文件直发**（v0.32.144 起）：Web UI 已内嵌二进制，下载后无需解压，首次启动自动释放资源；macOS / Linux 一行命令见上方「方式三」。
+> 桌面版（Linux / macOS / Windows）为**单文件直发**（v0.32.144 起）：Web UI 已内嵌二进制，下载后无需解压，首次启动自动释放资源。macOS 另提供 **App 版**（ZAgent.app 双击启动，无终端窗口），一行命令见上方「方式三」。
 
 <!-- SAMAI-CI-RELEASES-START -->
 ## 📜 All Versions
