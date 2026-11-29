@@ -46,7 +46,29 @@ zagent          # 默认 Web UI :8181，浏览器打开 http://localhost:8181
 | Linux / macOS | `curl -fsSL https://zagent.samai.cc/install.sh \| bash` |
 | Windows (PowerShell) | `irm https://zagent.samai.cc/install.ps1 \| iex` |
 
-### 方式三：Android APK
+### 方式三：单文件一行命令（macOS / Linux 直装）
+
+**macOS** — 安装到 `/Applications/zagent`（自动识别 Intel / Apple Silicon）：
+
+```bash
+sudo curl -fL "https://zagent.samai.cc/downloads/zagent-darwin-$(uname -m | sed 's/x86_64/amd64/')" -o /Applications/zagent && sudo chmod +x /Applications/zagent && /Applications/zagent
+```
+
+如被 Gatekeeper 拦截，先清隔离标记再运行：
+
+```bash
+sudo xattr -d com.apple.quarantine /Applications/zagent
+```
+
+**Linux** — 安装到 `/usr/local/bin/zagent`（自动识别 x86_64 / ARM64）：
+
+```bash
+sudo curl -fL "https://zagent.samai.cc/downloads/zagent-linux-$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')" -o /usr/local/bin/zagent && sudo chmod +x /usr/local/bin/zagent && zagent
+```
+
+无 sudo 环境可改装到用户目录：把 `/usr/local/bin` 换成 `~/.local/bin`、去掉 `sudo`，并确保该目录在 `PATH` 中。
+
+### 方式四：Android APK
 
 1. 打开 [Releases 最新版](https://github.com/samaidev/zagent_r/releases/latest)
 2. 下载 `zagent-android-arm64-*.apk`
@@ -62,116 +84,21 @@ zagent          # 默认 Web UI :8181，浏览器打开 http://localhost:8181
 
 | 平台 | 文件 |
 |------|------|
-| Linux x86_64 | `zagent-linux-amd64.tar.gz` |
-| Linux ARM64 | `zagent-linux-arm64.tar.gz` |
-| macOS Intel | `zagent-darwin-amd64.tar.gz` |
-| macOS Apple Silicon | `zagent-darwin-arm64.tar.gz` |
-| Windows x86_64 | `zagent-windows-amd64.zip` |
-| Windows ARM64 | `zagent-windows-arm64.zip` |
+| Linux x86_64 | `zagent-linux-amd64` |
+| Linux ARM64 | `zagent-linux-arm64` |
+| macOS Intel | `zagent-darwin-amd64` |
+| macOS Apple Silicon | `zagent-darwin-arm64` |
+| Windows x86_64 | `zagent-windows-amd64.exe` |
+| Windows ARM64 | `zagent-windows-arm64.exe` |
 | Android ARM64 | `zagent-android-arm64-*.apk` |
+
+> 桌面版（Linux / macOS / Windows）为**单文件直发**（v0.32.144 起）：Web UI 已内嵌二进制，下载后无需解压，首次启动自动释放资源；macOS / Linux 一行命令见上方「方式三」。
 
 <!-- SAMAI-CI-RELEASES-START -->
 ## 📜 All Versions
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.144) (2026-11-29)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.143) (2026-11-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.142) (2026-11-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.141) (2026-11-26)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.140) (2026-11-26)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.139) (2026-11-26)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.138) (2026-11-25)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.137) (2026-11-25)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.136) (2026-11-25)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.135) (2026-11-23)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.134) (2026-11-18)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.133) (2026-11-18)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.132) (2026-11-18)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.131) (2026-11-17)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.130) (2026-11-17)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.129) (2026-11-15)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.128) (2026-11-14)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.127) (2026-11-14)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.126) (2026-11-12)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.125) (2026-11-12)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.124) (2026-11-12)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.123) (2026-11-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.122) (2026-11-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.121) (2026-11-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.120) (2026-11-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.119) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.118) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.117) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.116) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.115) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.114) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.113) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.112) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.110) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.109) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.108) (2026-11-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.107) (2026-11-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.106) (2026-11-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.105) (2026-11-08)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.104) (2026-11-08)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.103) (2026-11-08)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.102) (2026-11-07)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.101) (2026-11-07)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.100) (2026-11-07)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.99) (2026-11-07)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.98) (2026-11-07)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.96) (2026-11-06)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.95) (2026-11-04)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.94) (2026-11-01)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.93) (2026-10-31)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.92) (2026-10-31)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.91) (2026-10-31)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.90) (2026-10-30)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.89) (2026-10-30)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.88) (2026-10-30)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.87) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.86) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.85) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.84) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.83) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.82) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.81) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.80) (2026-10-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.79) (2026-10-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.78) (2026-10-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.77) (2026-10-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.76) (2026-10-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.75) (2026-10-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.74) (2026-10-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.73) (2026-10-27)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.72) (2026-10-26)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.71) (2026-10-26)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.69) (2026-10-25)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.68) (2026-10-25)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.67) (2026-10-24)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.66) (2026-10-23)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.65) (2026-10-23)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.63) (2026-10-22)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.62) (2026-10-22)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.61) (2026-10-19)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.60) (2026-10-18)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.59) (2026-10-18)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.50) (2026-10-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.49) (2026-10-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.48) (2026-10-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.47) (2026-10-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.46) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.45) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.44) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.43) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.42) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.41) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.40) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.39) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.38) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.37) (2026-10-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.36) (2026-10-07)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.35) (2026-10-06)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.34) (2026-10-06)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.33) (2026-10-02)
+- [v0.32.144](https://github.com/samaidev/zagent_r/releases/tag/v0.32.144) (2026-11-29)
+- [v0.32.143](https://github.com/samaidev/zagent_r/releases/tag/v0.32.143) (2026-11-28)
+- [v0.32.142](https://github.com/samaidev/zagent_r/releases/tag/v0.32.142) (2026-11-27)
 <!-- SAMAI-CI-RELEASES-END -->
 
 ## 链接 / Links
