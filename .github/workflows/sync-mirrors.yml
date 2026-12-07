@@ -36,19 +36,19 @@ jobs:
             gh api "repos/${{ github.repository }}/releases/tags/$TAG" > rel.json
           else
             gh api "repos/${{ github.repository }}/releases?per_page=100" \
-              --jq '[.[] | select(any(.assets[]; .name | test("^ZAgent-.*\\.exe$")))][0]' > rel.json
+              --jq '[.[] | select(any(.assets[]; .name | test("^zagent-.*\\.exe$")))][0]' > rel.json
           fi
           if [ ! -s rel.json ] || [ "$(jq -r '.message // empty' rel.json)" = "Not Found" ]; then
             echo "::notice::no installer asset found, skip"
             exit 0
           fi
-          URL="$(jq -r '[.assets[] | select(.name | test("^ZAgent-.*\\.exe$")) | .browser_download_url][0]' rel.json)"
+          URL="$(jq -r '[.assets[] | select(.name | test("^zagent-.*\\.exe$")) | .browser_download_url][0]' rel.json)"
           if [ -z "$URL" ] || [ "$URL" = "null" ]; then
             echo "::notice::no installer asset in release, skip"
             exit 0
           fi
           FNAME="${URL##*/}"
-          VER="${FNAME#ZAgent-}"; VER="${VER%.exe}"
+          VER=$(printf '%s' "$FNAME" | grep -oE '[0-9]+(\.[0-9]+)+' | head -1)
           curl -fsSL --retry 3 -o "$FNAME" "$URL"
           echo "ver=$VER"     >> "$GITHUB_OUTPUT"
           echo "fname=$FNAME" >> "$GITHUB_OUTPUT"
