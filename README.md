@@ -100,30 +100,10 @@ sudo curl -fL "https://zagent.samai.cc/downloads/zagent-linux-$(uname -m | sed '
 
 <!-- SAMAI-CI-RELEASES-START -->
 ## 📜 All Versions
+- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.170) (2026-12-12)
 - [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.169) (2026-12-12)
 - [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.233) (2026-12-11)
 - [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.217) (2026-12-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.168) (2026-12-12)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.167) (2026-12-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.164) (2026-12-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.163) (2026-12-11)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.162) (2026-12-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.161) (2026-12-10)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.160) (2026-12-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.156) (2026-12-09)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.155) (2026-12-06)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.154) (2026-12-06)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.153) (2026-12-06)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.152) (2026-12-05)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.150) (2026-12-05)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.149) (2026-12-05)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.148) (2026-12-04)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.147) (2026-12-04)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.146) (2026-12-04)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.145) (2026-12-02)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.144) (2026-11-29)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.143) (2026-11-28)
-- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.142) (2026-11-27)
 <!-- SAMAI-CI-RELEASES-END -->
 
 ## 链接 / Links
