@@ -100,6 +100,7 @@ sudo curl -fL "https://zagent.samai.cc/downloads/zagent-linux-$(uname -m | sed '
 
 <!-- SAMAI-CI-RELEASES-START -->
 ## 📜 All Versions
+- [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.169) (2026-12-12)
 - [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.233) (2026-12-11)
 - [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.217) (2026-12-11)
 - [](https://github.com/samaidev/zagent_r/releases/tag/v0.32.168) (2026-12-12)
